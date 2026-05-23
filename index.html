@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interval Focus</title>
+    <link rel="stylesheet" href="./styles.css?v=20" />
+  </head>
+  <body>
+    <section class="auth-screen" id="authScreen" aria-label="Авторизация">
+      <form class="auth-panel" id="authForm">
+        <p class="auth-kicker">interval access</p>
+        <h2>enter code</h2>
+        <label class="auth-field">
+          <span>authorization code</span>
+          <input id="authCodeInput" type="text" placeholder="INT-XXXX-XXXX" autocomplete="one-time-code" spellcheck="false" />
+        </label>
+        <button class="auth-button" type="submit">unlock focus</button>
+        <p class="auth-error" id="authError" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <main class="app-shell" aria-label="Interval Focus Pomodoro">
+      <header class="topbar">
+        <span class="corner-icon hand-icon" aria-hidden="true"></span>
+        <div class="hero-copy">
+          <p class="brand-title">supercommon systems</p>
+          <h1><span>interval</span><i aria-hidden="true"></i>for focus</h1>
+          <p class="hero-subtitle">time as an instrument</p>
+        </div>
+        <span class="corner-icon ab-icon" aria-hidden="true">A-B</span>
+        <div class="topbar-actions" aria-label="Сводка дня">
+          <span id="todayDate" class="date-pill"></span>
+          <span id="sessionPill" class="dark-pill">0/4 focus</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <section class="timer-pane" aria-labelledby="timerTitle">
+          <div class="mode-switch" role="tablist" aria-label="Режим таймера">
+            <button class="mode-button active" type="button" data-mode="focus" role="tab" aria-selected="true">Focus</button>
+            <button class="mode-button" type="button" data-mode="short" role="tab" aria-selected="false">Short</button>
+            <button class="mode-button" type="button" data-mode="long" role="tab" aria-selected="false">Long</button>
+          </div>
+
+          <div class="timer-stage">
+            <div class="progress-ring" id="progressRing" aria-hidden="true">
+              <div class="ring-dots" id="ringDots"></div>
+              <div class="timer-face">
+                <span id="modeLabel" class="timer-kicker">Focus</span>
+                <strong id="timeDisplay">25:00</strong>
+                <span id="activeTaskLabel">Выберите задачу</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timer-controls" aria-label="Управление таймером">
+            <button id="startPauseBtn" class="primary-button" type="button">Start</button>
+            <button id="resetBtn" class="icon-button" type="button" aria-label="Сбросить таймер" title="Сбросить">↺</button>
+            <button id="skipBtn" class="icon-button" type="button" aria-label="Пропустить интервал" title="Пропустить">→</button>
+          </div>
+
+          <div class="settings-strip" aria-label="Настройки pomodoro">
+            <label>
+              Focus
+              <input id="focusMinutes" type="text" inputmode="numeric" value="25:00" />
+            </label>
+            <label>
+              Short
+              <input id="shortMinutes" type="text" inputmode="numeric" value="05:00" />
+            </label>
+            <label>
+              Long
+              <input id="longMinutes" type="text" inputmode="numeric" value="15:00" />
+            </label>
+            <label>
+              Long every
+              <input id="longEvery" type="number" min="2" max="8" value="4" />
+            </label>
+          </div>
+        </section>
+
+        <section class="tasks-pane" aria-labelledby="tasksTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">task manager</p>
+              <h2 id="tasksTitle">daily queue</h2>
+            </div>
+            <div class="task-stats" aria-live="polite">
+              <strong id="completedCount">0</strong>
+              <span>done</span>
+            </div>
+          </div>
+
+          <form id="taskForm" class="task-form">
+            <input id="taskInput" type="text" maxlength="80" placeholder="Новая задача" autocomplete="off" />
+            <div class="estimate-field">
+              <span aria-hidden="true">●</span>
+              <input id="taskEstimate" type="number" min="1" max="12" value="2" aria-label="Оценка в pomodoro" />
+            </div>
+            <button class="add-button" type="submit" aria-label="Добавить задачу">+</button>
+          </form>
+
+          <div class="filters" aria-label="Фильтр задач">
+            <button class="filter-button active" type="button" data-filter="all">Все</button>
+            <button class="filter-button" type="button" data-filter="open">В работе</button>
+            <button class="filter-button" type="button" data-filter="done">Готово</button>
+          </div>
+
+          <ol id="taskList" class="task-list" aria-live="polite"></ol>
+
+          <div class="timeline">
+            <div class="timeline-row">
+              <span>09</span>
+              <div>
+                <strong>first deep work</strong>
+                <p id="timelineFocus">25 минут на выбранную задачу</p>
+              </div>
+            </div>
+            <div class="timeline-row muted">
+              <span>now</span>
+              <div>
+                <strong id="nextInterval">short break после фокуса</strong>
+                <p>Дышим, двигаемся, возвращаемся.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js?v=20"></script>
+  </body>
+</html>
